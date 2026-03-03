@@ -1,13 +1,28 @@
-import { Link, Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 
-const Layout = () => (
-  <div>
-    <nav>
-      <Link to="/">Home</Link> | <Link to="/price-checker">Price Checker</Link>
-    </nav>
-    <hr />
-    <Outlet />
-  </div>
-);
+const Layout = () => {
+  return (
+    <div className="layout-container">
+      <nav className="navbar">
+        <NavLink 
+          to="/" 
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          <span>🏠</span> Home
+        </NavLink>
+        <NavLink 
+          to="/price-checker" 
+          className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}
+        >
+          <span>💰</span> Price Checker
+        </NavLink>
+      </nav>
+      
+      <main className="main-content">
+        <Outlet />
+      </main>
+    </div>
+  );
+};
 
 export default Layout;
